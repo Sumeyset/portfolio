@@ -14,8 +14,8 @@ export const about = {
   lead: "Hi, I'm Shumeysat, an IT student in Baku and a freelance web developer. I learn best by building things someone actually needs.",
 
   story: [
-    "Right now that's Villarent.az, a live house rental booking site, where I work with another developer on the booking-payment system: new notification and reporting features, and bug fixes that keep the site stable.",
-    "In my own time I build what I wish existed. BookWorm started because every reading tracker I tried felt like a spreadsheet, so I made one that feels like a cosy room. ClassBridge gives English teachers one page for tasks, marking and results, with AI where it saves them real time.",
+    "BookWorm started because every reading tracker I tried felt like a spreadsheet. So I made one that feels like a cosy room: every book you finish lands on a shelf, and there's a reader for your own PDFs and EPUBs, book clubs, and Barnaby, an AI companion who suggests what to read next.",
+    "ClassBridge gives English teachers one page for everything: tasks, marking and results, in English and Azerbaijani. AI turns PDF worksheets into quizzes and suggests writing grades from the teacher's own rubric, so the slow parts of the job go faster.",
   ],
 
   values: [
@@ -58,7 +58,7 @@ export const about = {
 
   // The "Right now" card
   now: [
-    { label: "Building", text: "booking features at Villarent.az" },
+    { label: "Building", text: "my next project. Stay tuned!" },
     { label: "Reading", text: "Les Misérables, volume 2" },
     { label: "Learning", text: "Motoko" },
     { label: "Off-screen", text: "knitting and crosswords" },
