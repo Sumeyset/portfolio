@@ -1,6 +1,5 @@
-import { useState } from "react";
 import useInView from "../hooks/useInView";
-import Lightbox from "./Lightbox";
+import CardDeck from "./CardDeck";
 import "../styles/FeaturedProject.css";
 
 // 3D tilt: turn the mouse position into rotation angles (CSS variables)
@@ -24,8 +23,6 @@ function resetTilt(event) {
 function FeaturedProject({ project }) {
   const [topRef, topVisible] = useInView();
   const [statsRef, statsVisible] = useInView({ threshold: 0.5 });
-  const [bentoRef, bentoVisible] = useInView({ threshold: 0.1 });
-  const [selected, setSelected] = useState(null); // index of the open image
 
   return (
     <article className="featured">
@@ -98,33 +95,7 @@ function FeaturedProject({ project }) {
         ))}
       </ul>
 
-      <div ref={bentoRef} className={`bento ${bentoVisible ? "is-visible" : ""}`}>
-        {project.gallery.map((shot, i) => (
-          <button
-            key={shot.src}
-            type="button"
-            className={`bento-tile bento-${shot.size}`}
-            style={{ "--i": i }}
-            onClick={() => setSelected(i)}
-            aria-label={`Open screenshot: ${shot.label}`}
-          >
-            <img src={shot.src} alt="" loading="lazy" />
-            <span className="bento-label">{shot.label}</span>
-            <span className="bento-zoom" aria-hidden="true">
-              ⤢
-            </span>
-          </button>
-        ))}
-      </div>
-
-      {selected !== null && (
-        <Lightbox
-          items={project.gallery}
-          index={selected}
-          onChange={setSelected}
-          onClose={() => setSelected(null)}
-        />
-      )}
+      <CardDeck title={project.title} items={project.gallery} />
     </article>
   );
 }

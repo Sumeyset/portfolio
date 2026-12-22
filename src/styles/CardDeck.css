@@ -1,0 +1,260 @@
+/* ===== Fanned card deck ===== */
+
+.deck-wrap {
+  display: grid;
+  grid-template-columns: 0.75fr 1.25fr;
+  gap: 3rem;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+/* --- left: caption panel --- */
+.deck-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.deck-text .label {
+  margin: 0;
+  color: var(--accent);
+}
+
+.deck-caption {
+  min-height: 13rem;
+  animation: caption-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.deck-count {
+  font-family: var(--serif);
+  font-size: 3.5rem;
+  line-height: 1;
+}
+
+.deck-count span {
+  font-size: 1.25rem;
+  color: var(--ink-soft);
+}
+
+.deck-caption h4 {
+  margin: 0.75rem 0 0.5rem;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-style: italic;
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+  line-height: 1.15;
+}
+
+.deck-caption p {
+  margin: 0;
+  color: var(--ink-soft);
+  max-width: 24rem;
+}
+
+@keyframes caption-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+.deck-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: 22rem;
+}
+
+.deck-controls button {
+  all: unset;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.25s;
+}
+
+.deck-controls button:hover,
+.deck-controls button:focus-visible {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+  transform: scale(1.08);
+}
+
+.deck-progress {
+  flex: 1;
+  height: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.deck-progress span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.deck-hint {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+}
+
+/* --- right: the deck --- */
+.deck {
+  position: relative;
+  height: 460px;
+  margin-left: 4.5rem; /* keeps the fanned cards off the caption */
+}
+
+.deck-card {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+
+  position: absolute;
+  top: 60px;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  width: min(420px, 78%);
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  box-shadow: 0 18px 40px -18px rgba(40, 20, 20, 0.35);
+
+  z-index: var(--z-pile);
+  transform-origin: 50% 260%; /* a point far below the cards = the "hand" */
+
+  /* the pile: cards further down peek out to the side, tilted like a messy stack */
+  transform:
+    translate(calc(var(--pos) * 12px), calc(var(--pos) * -7px))
+    rotate(calc(var(--tilt) * 1.2deg))
+    scale(calc(1 - var(--pos) * 0.03));
+
+  transition:
+    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.4s;
+}
+
+.deck-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.deck-card.is-active {
+  box-shadow: 0 30px 60px -20px rgba(90, 20, 40, 0.45);
+}
+
+.deck-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.deck-card-label {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  padding: 0.3rem 0.65rem;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  background: rgba(245, 243, 238, 0.92);
+  border-radius: 999px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.deck-card.is-active .deck-card-label {
+  opacity: 1;
+}
+
+/* --- fan out on hover (mouse only) --- */
+@media (hover: hover) {
+  /* rotating around a point far below spreads the cards in an arc, like a hand */
+  .deck:hover .deck-card {
+    z-index: var(--z-fan);
+    transform:
+      rotate(calc(var(--offset) * 8deg))
+      translateY(calc(var(--lift) * -28px))
+      scale(0.84);
+  }
+
+  /* the card under the mouse rises out of the hand */
+  .deck:hover .deck-card:hover {
+    transform:
+      rotate(calc(var(--offset) * 8deg))
+      translateY(-56px)
+      scale(0.9);
+    z-index: 20; /* pulled out of the hand */
+    box-shadow: 0 30px 60px -20px rgba(90, 20, 40, 0.45);
+  }
+
+  .deck:hover .deck-card-label {
+    opacity: 1;
+  }
+
+  .deck-card.is-active:hover {
+    cursor: zoom-in;
+  }
+}
+
+/* --- dealing the cards when the deck scrolls into view --- */
+.deck-wrap:not(.is-visible) .deck-card {
+  opacity: 0;
+}
+
+.deck-wrap.is-visible .deck-card {
+  animation: deal 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(var(--deal) * 110ms);
+}
+
+@keyframes deal {
+  from {
+    opacity: 0;
+    transform: translateY(220px) rotate(calc(var(--offset) * 14deg)) scale(0.9);
+  }
+}
+
+/* --- tablets & phones --- */
+@media (max-width: 900px) {
+  .deck-wrap {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .deck {
+    order: -1;          /* cards above the caption */
+    height: 320px;
+    margin-left: 0;
+  }
+
+  .deck-card {
+    top: 20px;
+    width: min(420px, 86%);
+  }
+
+  .deck-caption {
+    min-height: 0;
+  }
+
+  .deck-hint {
+    display: none;
+  }
+}
