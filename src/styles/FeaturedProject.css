@@ -31,8 +31,22 @@
   color: var(--accent);
 }
 
+/* --- title: letters rise one by one --- */
 .featured-title {
   font-size: clamp(3rem, 7vw, 5.5rem);
+  overflow: hidden;           /* hides letters while they are below */
+  padding-bottom: 0.08em;     /* so nothing gets clipped */
+}
+
+.featured-title .char {
+  display: inline-block;
+  transform: translateY(110%);
+  transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: calc(100ms + var(--i) * 45ms);
+}
+
+.is-visible .featured-title .char {
+  transform: none;
 }
 
 .featured-tagline {
@@ -49,11 +63,44 @@
   max-width: 34rem;
 }
 
+/* --- cover with 3D tilt + glare --- */
+.featured-cover-wrap {
+  perspective: 1000px;
+}
+
 .featured-cover {
+  position: relative;
   display: block;
   border-radius: 18px;
   overflow: hidden;
   box-shadow: 0 30px 60px -25px rgba(90, 20, 40, 0.45);
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.6s;
+  will-change: transform;
+}
+
+.featured-cover:hover {
+  transition: transform 0.12s linear, box-shadow 0.6s;
+  box-shadow: 0 45px 80px -30px rgba(90, 20, 40, 0.55);
+}
+
+/* light reflection that follows the mouse */
+.featured-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--gx, 50%) var(--gy, 50%),
+    rgba(255, 255, 255, 0.28),
+    transparent 55%
+  );
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+
+.featured-cover:hover::after {
+  opacity: 1;
 }
 
 .featured-cover img {
@@ -61,28 +108,43 @@
   width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
-  transition: transform 0.6s ease;
 }
 
-.featured-cover:hover img {
-  transform: scale(1.03);
-}
-
-/* --- highlights row: big numbers --- */
+/* --- highlights: lines draw in, numbers slide up --- */
 .featured-highlights {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   list-style: none;
   margin: 0;
   padding: 1.75rem 0;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+}
+
+.featured-highlights::before,
+.featured-highlights::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--line);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.2s cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+.featured-highlights::before { top: 0; }
+.featured-highlights::after { bottom: 0; transition-delay: 0.15s; }
+
+.featured-highlights.is-visible::before,
+.featured-highlights.is-visible::after {
+  transform: scaleX(1);
 }
 
 .featured-highlights li {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0.35rem;
   padding: 0 1.25rem;
   border-left: 1px solid var(--line);
 }
@@ -93,19 +155,34 @@
 }
 
 .featured-highlights strong {
+  display: block;
+  overflow: hidden;
   font-family: var(--serif);
   font-weight: 400;
   font-size: clamp(2rem, 3.5vw, 2.75rem);
-  line-height: 1;
+  line-height: 1.1;
 }
 
-.featured-highlights span {
+.featured-highlights strong span {
+  display: inline-block;
+  transform: translateY(105%);
+  transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: calc(0.3s + var(--i) * 0.12s);
+}
+
+.featured-highlights small {
   font-family: var(--mono);
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--ink-soft);
+  opacity: 0;
+  transition: opacity 0.8s;
+  transition-delay: calc(0.5s + var(--i) * 0.12s);
 }
+
+.featured-highlights.is-visible strong span { transform: none; }
+.featured-highlights.is-visible small { opacity: 1; }
 
 /* --- bento gallery --- */
 .bento {
@@ -116,12 +193,30 @@
 }
 
 .bento-tile {
+  /* reset the default button look */
+  all: unset;
+  box-sizing: border-box;
+  cursor: zoom-in;
+
   position: relative;
-  margin: 0;
   overflow: hidden;
   border-radius: 14px;
   border: 1px solid var(--line);
   background: var(--paper-2);
+
+  /* hidden until the grid scrolls into view: wipes up from the bottom */
+  clip-path: inset(100% 0 0 0 round 14px);
+  transition: clip-path 1s cubic-bezier(0.7, 0, 0.2, 1);
+  transition-delay: calc(var(--i) * 90ms);
+}
+
+.bento.is-visible .bento-tile {
+  clip-path: inset(0 0 0 0 round 14px);
+}
+
+.bento-tile:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 /* tile sizes, set from the data with size: "large" | "tall" | "wide" | "small" */
@@ -134,15 +229,36 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.6s ease;
+  transform: scale(1.25);
+  transition: transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: calc(var(--i) * 90ms);
 }
 
-.bento-tile:hover img {
-  transform: scale(1.04);
+.bento.is-visible .bento-tile img {
+  transform: scale(1);
 }
 
-.bento-tile figcaption {
+.bento.is-visible .bento-tile:hover img {
+  transform: scale(1.06);
+  transition-delay: 0s;
+  transition-duration: 0.7s;
+}
+
+/* dark wash on hover so the label and icon pop */
+.bento-tile::after {
+  content: "";
   position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(22, 22, 22, 0.35), transparent 50%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.bento-tile:hover::after { opacity: 1; }
+
+.bento-label {
+  position: absolute;
+  z-index: 1;
   top: 0.75rem;
   left: 0.75rem;
   padding: 0.3rem 0.65rem;
@@ -154,6 +270,36 @@
   background: rgba(245, 243, 238, 0.9);
   backdrop-filter: blur(6px);
   border-radius: 999px;
+  transition: background 0.3s, color 0.3s;
+}
+
+.bento-tile:hover .bento-label {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+.bento-zoom {
+  position: absolute;
+  z-index: 1;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  font-size: 1rem;
+  color: var(--ink);
+  background: var(--paper);
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(0.6) rotate(-45deg);
+  transition: opacity 0.3s, transform 0.4s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.bento-tile:hover .bento-zoom,
+.bento-tile:focus-visible .bento-zoom {
+  opacity: 1;
+  transform: none;
 }
 
 /* --- tablets --- */
@@ -162,7 +308,7 @@
     grid-template-columns: 1fr;
   }
 
-  .featured-cover {
+  .featured-cover-wrap {
     order: -1;            /* cover image above the text */
   }
 
@@ -203,5 +349,17 @@
   .bento-tall img {
     max-height: 520px;
     object-position: top;
+  }
+
+  .bento-zoom {
+    opacity: 1;           /* no hover on touch screens */
+    transform: none;
+  }
+}
+
+/* no tilt on touch screens */
+@media (hover: none) {
+  .featured-cover {
+    transform: none;
   }
 }
