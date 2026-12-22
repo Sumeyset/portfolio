@@ -1,0 +1,243 @@
+/* ===== Contact: a postcard ===== */
+
+#contact h2 {
+  margin-top: 1rem;
+}
+
+.postcard {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 3.5rem;
+  background: #fffdf8;
+  border-radius: 6px;
+  box-shadow:
+    0 2px 4px rgba(60, 40, 20, 0.06),
+    0 35px 70px -35px rgba(60, 40, 20, 0.45);
+  /* slight tilt, as if it was just put down */
+  rotate: -1deg;
+  transition: rotate 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.postcard:hover {
+  rotate: 0deg;
+}
+
+/* the reveal animation for the card also needs the tilt kept */
+.is-visible .postcard.reveal {
+  transform: none;
+}
+
+/* --- left: the message --- */
+.postcard-message {
+  padding: 2.75rem 3rem;
+  border-right: 1px solid var(--line);
+  font-family: "Caveat", cursive;
+  font-size: clamp(1.45rem, 2vw, 1.75rem);
+  line-height: 1.35;
+  color: #2a2a2a;
+}
+
+.postcard-message p {
+  margin: 0 0 1rem;
+}
+
+.postcard-sign {
+  margin-top: 1.5rem !important;
+  color: var(--accent);
+  font-size: 1.15em;
+}
+
+.postcard-sign::before {
+  content: "— ";
+}
+
+/* --- right: stamp, postmark and address lines --- */
+.postcard-address {
+  position: relative;
+  padding: 2.75rem 3rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 22rem;
+}
+
+.postcard-stamp {
+  position: absolute;
+  top: 1.75rem;
+  right: 1.75rem;
+  width: 92px;
+  height: 112px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 0.4rem;
+  background: var(--accent);
+  color: #fff;
+  /* perforated edge */
+  outline: 6px dotted #fffdf8;
+  outline-offset: -3px;
+  rotate: 3deg;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.stamp-art {
+  font-family: var(--serif);
+  font-size: 2.4rem;
+  line-height: 1;
+}
+
+.postcard-postmark {
+  position: absolute;
+  top: 3.4rem;
+  right: 6.6rem;
+  width: 88px;
+  height: 88px;
+  display: grid;
+  place-items: center;
+  border: 2px solid rgba(22, 22, 22, 0.35);
+  border-radius: 50%;
+  rotate: -14deg;
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  color: rgba(22, 22, 22, 0.5);
+}
+
+/* wavy cancellation lines next to the postmark */
+.postcard-postmark::after {
+  content: "";
+  position: absolute;
+  left: 80%;
+  top: 30%;
+  width: 70px;
+  height: 36px;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 6px,
+      rgba(22, 22, 22, 0.3) 6px 8px
+    );
+}
+
+.postcard-lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.postcard-lines li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  padding: 0.85rem 0 0.6rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.line-label {
+  width: 5.5rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+}
+
+.line-value {
+  flex: 1;
+  min-width: 0;
+  font-size: 1.05rem;
+  color: var(--ink);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.line-value:hover {
+  color: var(--accent);
+}
+
+.line-value span {
+  display: inline-block;
+  transition: transform 0.25s;
+}
+
+.line-value:hover span {
+  transform: translate(2px, -2px);
+}
+
+.copy-btn {
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+
+.copy-btn:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.copy-btn.is-copied {
+  border-color: #2f9e5b;
+  background: #2f9e5b;
+  color: #fff;
+}
+
+.copy-btn:focus-visible,
+.line-value:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* --- tablets and phones: stack the two halves --- */
+@media (max-width: 860px) {
+  .postcard {
+    grid-template-columns: 1fr;
+    rotate: 0deg;
+  }
+
+  .postcard-message {
+    padding: 2rem 1.5rem;
+    border-right: none;
+    border-bottom: 1px dashed var(--line);
+  }
+
+  .postcard-address {
+    min-height: 0;
+    padding: 9rem 1.5rem 1.75rem;   /* room for the stamp on top */
+  }
+
+  .postcard-stamp {
+    top: 1.5rem;
+    right: 1.5rem;
+  }
+
+  .postcard-postmark {
+    top: 2.5rem;
+    right: 6rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .line-label {
+    width: 100%;
+  }
+}

@@ -2,6 +2,8 @@ import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Projects from "./components/Projects";
 import About from "./components/About";
+import Contact from "./components/Contact";
+import Footer from "./components/Footer";
 
 function App() {
   return (
@@ -12,10 +14,8 @@ function App() {
 
       <About />
 
-      <section id="contact">
-        <p className="label">03 / Contact</p>
-        <h2>Let's work <em>together</em>.</h2>
-      </section>
+      <Contact />
+      <Footer />
     </>
   );
 }
