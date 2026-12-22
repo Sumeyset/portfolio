@@ -5,7 +5,7 @@
 export const about = {
   // Your photo: put it in public/images/ and write its path, e.g. "/images/me.webp".
   // While this is null, a placeholder shows instead.
-  photo: null,
+  photo: "/images/me.webp",
   photoCaption: "Shumeysat, 2026",
 
   // The headline: "I build things for ..." cycles through these words

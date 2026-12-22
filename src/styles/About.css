@@ -63,8 +63,14 @@
   object-fit: cover;
 }
 
+/* the photo "develops" like an instant photo when it scrolls into view */
 .about-photo img {
-  filter: saturate(0.9) contrast(1.02);
+  filter: sepia(0.5) brightness(1.55) contrast(0.55) saturate(0.4) blur(3px);
+  transition: filter 2.8s cubic-bezier(0.3, 0, 0.2, 1) 0.4s;
+}
+
+.is-visible .about-photo img {
+  filter: none;
 }
 
 .about-photo-empty {
