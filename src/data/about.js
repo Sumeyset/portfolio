@@ -6,30 +6,30 @@ export const about = {
   // Your photo: put it in public/images/ and write its path, e.g. "/images/me.webp".
   // While this is null, a placeholder shows instead.
   photo: null,
-  photoCaption: "[Baku, 2026]",
+  photoCaption: "Shumeysat, 2026",
 
   // The headline: "I build things for ..." cycles through these words
   rotating: ["teachers", "readers", "real people"],
 
-  lead: "Hi, I'm [Shams], a [student / self-taught] developer from [Baku]. I don't build apps for practice. I build them for someone.",
+  lead: "Hi, I'm Shumeysat. I'm a student, and I learn best by building things someone actually needs.",
 
   story: [
-    "ClassBridge started when [my English teacher] needed one place for quizzes, homework and grades. Today [it runs their classes], and AI turns PDF worksheets into quizzes and helps with grading writing.",
-    "BookWorm started for a simpler reason: I love reading, and every reading tracker I tried felt like a spreadsheet. So I built one that feels like a cosy room.",
+    "ClassBridge came from my own lessons. I teach English, and the worksheets, homework and marking were spread across chats and notebooks. So I made one page for all of it: quizzes that mark themselves, a place for writing, and AI that turns a PDF worksheet into a quiz.",
+    "BookWorm started for a simpler reason: I love reading, and every reading tracker I tried felt like a spreadsheet. So I tried to make one that feels more like a cosy room.",
   ],
 
   values: [
     {
       title: "Finish things",
-      text: "Both projects are live on my own domain, not stuck in a repo.",
+      text: "Both projects are live on my own domain, not half-done in a folder.",
     },
     {
       title: "Design is part of the job",
-      text: "If it works but feels bad to use, it isn't done yet.",
+      text: "If it works but feels confusing to use, I keep going.",
     },
     {
-      title: "AI where it earns its place",
-      text: "Not a gimmick: it should save someone real time, like an hour of grading.",
+      title: "AI only where it helps",
+      text: "Not because it's trendy, but when it saves real time, like checking a pile of essays.",
     },
   ],
 
@@ -41,9 +41,9 @@ export const about = {
 
   // The "Right now" card
   now: [
-    { label: "Building", text: "this portfolio, and [the next BookWorm feature]" },
-    { label: "Reading", text: "[the book you're reading now]" },
-    { label: "Learning", text: "[TypeScript]" },
+    { label: "Building", text: "Planning my next project. Stay tuned." },
+    { label: "Reading", text: "Les Misérables, volume 2" },
+    { label: "Learning", text: "Motoko" },
   ],
-  lookingFor: "[an internship / a junior developer role / freelance projects]",
+  lookingFor: "Internships and junior developer roles",
 };

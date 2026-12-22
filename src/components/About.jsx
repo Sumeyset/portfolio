@@ -72,7 +72,7 @@ function About() {
         <figure className="about-photo reveal">
           <span className="about-tape" aria-hidden="true" />
           {about.photo ? (
-            <img src={about.photo} alt="Portrait of me" />
+            <img src={about.photo} alt="Portrait of Shumeysat" />
           ) : (
             <div className="about-photo-empty" aria-hidden="true">
               <span>{initials}</span>
