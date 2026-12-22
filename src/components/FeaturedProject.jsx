@@ -1,5 +1,6 @@
 import useInView from "../hooks/useInView";
 import CardDeck from "./CardDeck";
+import ProductTour from "./ProductTour";
 import "../styles/FeaturedProject.css";
 
 // 3D tilt: turn the mouse position into rotation angles (CSS variables)
@@ -20,12 +21,12 @@ function resetTilt(event) {
   event.currentTarget.style.setProperty("--ry", "0deg");
 }
 
-function FeaturedProject({ project }) {
+function FeaturedProject({ project, flip = false }) {
   const [topRef, topVisible] = useInView();
   const [statsRef, statsVisible] = useInView({ threshold: 0.5 });
 
   return (
-    <article className="featured">
+    <article className={`featured ${flip ? "featured--flip" : ""}`}>
       <div ref={topRef} className={`featured-top ${topVisible ? "is-visible" : ""}`}>
         <div className="featured-text">
           <p className="featured-meta reveal">
@@ -95,7 +96,12 @@ function FeaturedProject({ project }) {
         ))}
       </ul>
 
-      <CardDeck title={project.title} items={project.gallery} />
+      {/* a product tour if the project has one, otherwise the card deck */}
+      {project.tour ? (
+        <ProductTour title={project.title} url={project.liveUrl.replace("https://", "")} items={project.tour} />
+      ) : (
+        <CardDeck title={project.title} items={project.gallery} />
+      )}
     </article>
   );
 }

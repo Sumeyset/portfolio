@@ -53,12 +53,64 @@ export const projects = [
   {
     id: 2,
     title: "ClassBridge",
+    featured: true,
+    tagline: "Every English lesson, on one class page.",
     description:
-      "A bilingual (English and Azerbaijani) classroom platform for English teachers. Teachers publish quizzes, reading, writing and listening tasks; students join with a class code, no account needed. AI turns a PDF of questions into a ready quiz and suggests grades for students' writing.",
+      "A bilingual (English and Azerbaijani) classroom platform built for a real English teacher. Teachers publish quizzes, readings, writing and listening tasks, mock exams and their own HTML games; students join with a class code, no account needed. AI turns a PDF of questions into a ready quiz and suggests grades for writing from the teacher's own rubric.",
     year: "2026",
-    stack: ["JavaScript", "Supabase", "Gemini API", "HTML", "CSS"],
-    image: "/images/classbridge.webp",
+    stack: ["JavaScript", "Supabase", "PostgreSQL", "Gemini API", "HTML", "CSS"],
+    image: "/images/classbridge/cover.webp",
     liveUrl: "https://classbridge.shamz.dev",
     githubUrl: "https://github.com/Sumeyset/classbridge",
+    highlights: [
+      { value: "2", label: "Languages, EN & AZ" },
+      { value: "12s", label: "From PDF to quiz" },
+      { value: "AI", label: "Writing feedback" },
+      { value: "0", label: "Student sign-ups" },
+    ],
+    tour: [
+      {
+        src: "/images/classbridge/pdf.webp",
+        device: "desktop",
+        label: "Quizzes from a PDF",
+        text: "The teacher drops in a worksheet PDF or a photo of one. AI copies every question, option and answer into an editable quiz in about twelve seconds.",
+      },
+      {
+        src: "/images/classbridge/join.webp",
+        device: "phone",
+        label: "Join with a class code",
+        text: "Students type their name and the class code once. No accounts or passwords, and the phone remembers them after that.",
+      },
+      {
+        src: "/images/classbridge/quiz.webp",
+        device: "phone",
+        label: "Quizzes that mark themselves",
+        text: "Multiple choice and short answers are checked the moment a student submits, with every right and wrong answer shown.",
+      },
+      {
+        src: "/images/classbridge/game.webp",
+        device: "desktop",
+        label: "The teacher's own games",
+        text: "Any HTML activity, even one made with AI, runs inside the class page and reports its score back to the results table.",
+      },
+      {
+        src: "/images/classbridge/ai-grading.webp",
+        device: "desktop",
+        label: "Writing graded with AI",
+        text: "One click suggests a grade out of ten from the class rubric, lists each mistake with its correction, and leaves the final say to the teacher.",
+      },
+      {
+        src: "/images/classbridge/results.webp",
+        device: "desktop",
+        label: "Every result in one table",
+        text: "Scores per student and per task, class averages, and essays still waiting to be graded, ready to copy into a spreadsheet.",
+      },
+      {
+        src: "/images/classbridge/az.webp",
+        device: "phone",
+        label: "English and Azerbaijani",
+        text: "The whole interface switches language with one tap, for students and teachers alike.",
+      },
+    ],
   },
 ];

@@ -18,8 +18,8 @@ function Projects() {
         </h2>
       </div>
 
-      {featured.map((project) => (
-        <FeaturedProject key={project.id} project={project} />
+      {featured.map((project, index) => (
+        <FeaturedProject key={project.id} project={project} flip={index % 2 === 1} />
       ))}
 
       <div className="project-list">

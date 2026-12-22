@@ -211,3 +211,21 @@
     transform: none;
   }
 }
+
+/* --- every second case study: cover left, text right --- */
+@media (min-width: 901px) {
+  .featured--flip .featured-top {
+    grid-template-columns: 1fr 1.1fr;
+  }
+}
+
+.featured--flip .featured-cover-wrap {
+  order: -1;
+}
+
+/* space between two case studies */
+.featured + .featured {
+  margin-top: 8rem;
+  padding-top: 6rem;
+  border-top: 1px solid var(--line);
+}
