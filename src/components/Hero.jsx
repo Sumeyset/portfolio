@@ -73,9 +73,10 @@ function Hero() {
 
       <div className="hero-bottom">
         <p className="hero-intro">
-          I'm a student developer who also teaches English. Two of my apps are live: a cosy{" "}
-          <a href="#projects" className="link">reading app</a> and the{" "}
-          <a href="#projects" className="link">classroom platform</a> my own lessons run on.
+          I'm an IT student at UNEC in Baku and a freelance web developer, currently building
+          features for a live house rental booking site. Two of my own apps are live too: a cosy{" "}
+          <a href="#projects" className="link">reading app</a> and a{" "}
+          <a href="#projects" className="link">classroom platform</a> for English teachers.
         </p>
 
         <div className="hero-cta">

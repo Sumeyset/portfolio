@@ -49,6 +49,7 @@ function RotatingWord({ words, running }) {
 function About() {
   const [headRef, headVisible] = useInView({ threshold: 0.4 });
   const [bodyRef, bodyVisible] = useInView();
+  const [timeRef, timeVisible] = useInView();
   const [listRef, listVisible] = useInView();
 
   const initials = "S";
@@ -118,6 +119,22 @@ function About() {
             </dl>
           </div>
         </div>
+      </div>
+
+      <div ref={timeRef} className={`about-timeline ${timeVisible ? "is-visible" : ""}`}>
+        <p className="label reveal">Experience & education</p>
+        <ol>
+          {about.timeline.map((item, i) => (
+            <li key={item.title} className="reveal" style={{ "--d": 100 + i * 120 }}>
+              <span className="about-when">{item.when}</span>
+              <div>
+                <h3>{item.title}</h3>
+                <p className="about-where">{item.where}</p>
+              </div>
+              <p className="about-what">{item.text}</p>
+            </li>
+          ))}
+        </ol>
       </div>
 
       <div ref={listRef} className={`about-lists ${listVisible ? "is-visible" : ""}`}>
