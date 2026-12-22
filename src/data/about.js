@@ -40,14 +40,16 @@ export const about = {
     { group: "Tools", items: ["Git", "GitHub", "Vite", "Command line"] },
   ],
 
-  // Experience & education: a short timeline
-  timeline: [
+  // Work experience and education, shown as two groups
+  experience: [
     {
       when: "09/2026 – now",
       title: "Web Developer",
       where: "Villarent.az · freelance, remote",
-      text: "Notification and reporting features for the booking-payment system, and bug fixes on the live site.",
+      text: "Notification and reporting features for the booking-payment system, and bug fixes on the live site, working with another developer.",
     },
+  ],
+  education: [
     {
       when: "09/2025 – now",
       title: "B.Sc. Information Technologies",

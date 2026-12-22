@@ -122,19 +122,26 @@ function About() {
       </div>
 
       <div ref={timeRef} className={`about-timeline ${timeVisible ? "is-visible" : ""}`}>
-        <p className="label reveal">Experience & education</p>
-        <ol>
-          {about.timeline.map((item, i) => (
-            <li key={item.title} className="reveal" style={{ "--d": 100 + i * 120 }}>
-              <span className="about-when">{item.when}</span>
-              <div>
-                <h3>{item.title}</h3>
-                <p className="about-where">{item.where}</p>
-              </div>
-              <p className="about-what">{item.text}</p>
-            </li>
-          ))}
-        </ol>
+        {[
+          { title: "Work experience", items: about.experience },
+          { title: "Education", items: about.education },
+        ].map((group, g) => (
+          <div key={group.title} className="about-timeline-group">
+            <p className="label reveal" style={{ "--d": g * 120 }}>
+              {group.title}
+            </p>
+            <ol>
+              {group.items.map((item, i) => (
+                <li key={item.title} className="reveal" style={{ "--d": 120 + g * 120 + i * 100 }}>
+                  <span className="about-when">{item.when}</span>
+                  <h3>{item.title}</h3>
+                  <p className="about-where">{item.where}</p>
+                  <p className="about-what">{item.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))}
       </div>
 
       <div ref={listRef} className={`about-lists ${listVisible ? "is-visible" : ""}`}>
