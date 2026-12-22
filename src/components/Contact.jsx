@@ -7,9 +7,8 @@ const EMAIL = "sumeysethavalayeva@gmail.com";
 const LINKS = [
   {
     label: "LinkedIn",
-    text: "şumeysət-havalayeva",
-    // ş and ə written the way URLs need them (%C5%9F and %C9%99)
-    href: "https://www.linkedin.com/in/%C5%9Fumeys%C9%99t-havalayeva",
+    text: "sumeyset-havalayeva",
+    href: "https://www.linkedin.com/in/sumeyset-havalayeva",
   },
   { label: "GitHub", text: "Sumeyset", href: "https://github.com/Sumeyset" },
 ];
