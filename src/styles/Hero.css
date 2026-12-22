@@ -1,0 +1,297 @@
+/* ===== Hero ===== */
+
+.hero {
+  position: relative;
+  max-width: var(--max);
+  margin: 0 auto;
+  min-height: calc(100svh - 4.5rem);   /* full screen, minus the navbar */
+  padding: 3rem var(--pad) 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3rem;
+}
+
+/* --- top row --- */
+.hero-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  animation: hero-fade 0.8s ease both;
+}
+
+.hero-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.hero-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2f9e5b;
+}
+
+.hero-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: inherit;
+  animation: hero-ping 2s ease-out infinite;
+}
+
+@keyframes hero-ping {
+  from { transform: scale(1); opacity: 0.6; }
+  to { transform: scale(3); opacity: 0; }
+}
+
+/* --- headline: lines slide up one by one --- */
+.hero-title {
+  font-size: clamp(2.9rem, 8.4vw, 7rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.hero-line {
+  display: block;
+  overflow: hidden;
+  padding: 0.04em 0 0.1em;   /* room for descenders and the pen */
+  margin-bottom: -0.1em;
+}
+
+.hero-line > span {
+  display: inline-block;
+  animation: hero-rise 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(0.15s + var(--i) * 0.13s);
+}
+
+@keyframes hero-rise {
+  from { transform: translateY(105%); }
+  to { transform: none; }
+}
+
+@keyframes hero-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* the lines must not clip the pen strokes once they are in */
+.hero-line:has(.pen) {
+  overflow: visible;
+  clip-path: inset(0 -20% 0 -20%);
+  animation: hero-unclip 0s linear 1.4s forwards;
+}
+
+@keyframes hero-unclip {
+  to { clip-path: inset(-50% -20% -50% -20%); }
+}
+
+/* --- pen strokes --- */
+.hero-name,
+.hero-circled {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.pen {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.pen path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: pen-draw 0.9s cubic-bezier(0.6, 0, 0.3, 1) forwards;
+}
+
+@keyframes pen-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+.pen-underline {
+  left: -2%;
+  bottom: -0.02em;
+  width: 104%;
+  height: 0.22em;
+}
+
+.pen-underline path {
+  animation-delay: 1.15s;
+}
+
+.pen-circle {
+  left: -12%;
+  top: -14%;
+  width: 124%;
+  height: 128%;
+}
+
+.pen-circle path {
+  stroke-width: 2.2;
+  animation-duration: 1.1s;
+  animation-delay: 1.6s;
+}
+
+/* --- handwritten margin notes --- */
+.hero-note {
+  position: absolute;
+  margin: 0;
+  font-family: "Caveat", cursive;
+  font-size: clamp(1.25rem, 1.8vw, 1.6rem);
+  line-height: 1.1;
+  color: var(--accent);
+  rotate: -4deg;
+  animation: hero-fade 0.6s ease both;
+}
+
+.pen-arrow {
+  position: absolute;
+  width: 64px;
+  height: 56px;
+}
+
+.pen-arrow path {
+  stroke-width: 2;
+  animation-duration: 0.6s;
+}
+
+/* note 1: in the right margin, pointing down-left at "feel good" */
+.hero-note-1 {
+  right: var(--pad);
+  top: 50%;
+  max-width: 9rem;
+  text-align: center;
+  animation-delay: 2.5s;
+}
+
+.arrow-1 {
+  left: -1.25rem;
+  top: 100%;
+}
+
+.arrow-1 path { animation-delay: 2.7s; }
+.arrow-1 .pen-head { animation-delay: 3.15s; }
+
+/* --- bottom: intro + buttons --- */
+.hero-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 32rem) auto;
+  justify-content: space-between;
+  align-items: end;
+  gap: 2rem 3rem;
+  animation: hero-fade 1s ease 0.7s both;
+}
+
+.hero-intro {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 1.1rem;
+}
+
+.hero-intro .link {
+  font-family: inherit;
+  font-size: inherit;
+  color: var(--ink);
+}
+
+.hero-cta {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.95rem 1.6rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: background 0.3s, transform 0.3s;
+}
+
+.hero-btn:hover {
+  background: var(--accent);
+  transform: translateY(-2px);
+}
+
+.hero-btn span {
+  display: inline-block;
+  transition: transform 0.3s;
+}
+
+.hero-btn:hover span {
+  transform: translateY(3px);
+}
+
+/* note 2: under the buttons, its arrow curling up into "See my work" */
+.hero-note-2 {
+  right: calc(100% - 4.5rem);
+  top: calc(100% + 2.4rem);
+  white-space: nowrap;
+  rotate: -3deg;
+  animation-delay: 3.1s;
+}
+
+.arrow-2 {
+  left: calc(100% - 0.4rem);
+  top: -2.9rem;
+  width: 52px;
+  height: 46px;
+}
+
+.arrow-2 path { animation-delay: 3.3s; }
+.arrow-2 .pen-head { animation-delay: 3.75s; }
+
+/* --- tablets: notes would crowd the headline, so the first one goes --- */
+@media (max-width: 1000px) {
+  .hero-note-1 {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero {
+    min-height: auto;
+    padding-top: 4rem;
+    padding-bottom: 6rem;
+    gap: 2.25rem;
+  }
+
+  .hero-meta .label {
+    display: none;
+  }
+
+  .hero-bottom {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-note-2 {
+    right: auto;
+    left: 1rem;
+    top: calc(100% + 1rem);
+  }
+
+  .arrow-2 {
+    display: none;   /* too narrow to point cleanly at the button */
+  }
+}
