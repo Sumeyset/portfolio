@@ -4,6 +4,9 @@ export const projects = [
     title: "BookWorm",
     featured: true,
     tagline: "Your reading life, beautifully shelved.",
+    summary:
+      "A cosy reading tracker where every finished book lands on the shelf of your own illustrated room.",
+    teaser: "Barnaby, an AI reading companion",
     description:
       "A cosy reading app where every book you finish lands on the shelves of your own illustrated room. Readers track paper books, audiobooks and their own PDFs and EPUBs, keep streaks, join book clubs and live reading rooms, and ask Barnaby, an AI reading companion, what to read next — without spoilers.",
     year: "2026",
@@ -55,6 +58,9 @@ export const projects = [
     title: "ClassBridge",
     featured: true,
     tagline: "Every English lesson, on one class page.",
+    summary:
+      "A bilingual classroom platform where AI turns PDFs into quizzes and helps grade students' writing.",
+    teaser: "PDF → ready quiz in 12 seconds",
     description:
       "A bilingual (English and Azerbaijani) classroom platform built for a real English teacher. Teachers publish quizzes, readings, writing and listening tasks, mock exams and their own HTML games; students join with a class code, no account needed. AI turns a PDF of questions into a ready quiz and suggests grades for writing from the teacher's own rubric.",
     year: "2026",
