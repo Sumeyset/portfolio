@@ -1,0 +1,95 @@
+/* ===== Normal project rows (ClassBridge, and future projects) ===== */
+
+.project-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6rem;
+  margin-top: 6rem;
+}
+
+.project {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;   /* image wider than text */
+  gap: 3rem;
+  align-items: center;
+}
+
+/* every 2nd project: image on the right */
+.project:nth-child(even) .project-image {
+  order: 2;
+}
+
+.project-image {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper-2);
+}
+
+.project-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.5s ease;
+}
+
+.project-image:hover img {
+  transform: scale(1.03);
+}
+
+.project-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.project-info h3 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.project-desc {
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+/* ===== Shared by ProjectCard AND FeaturedProject ===== */
+
+.project-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.project-stack li {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink-soft);
+}
+
+.project-links {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 0.5rem;
+}
+
+/* ===== Phones & small tablets ===== */
+
+@media (max-width: 800px) {
+  .project {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .project:nth-child(even) .project-image {
+    order: 0;
+  }
+}

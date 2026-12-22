@@ -1,0 +1,32 @@
+import { projects } from "../data/projects";
+import ProjectCard from "./ProjectCard";
+import FeaturedProject from "./FeaturedProject";
+import "../styles/Projects.css";
+
+function Projects() {
+  const featured = projects.filter((p) => p.featured);
+  const others = projects.filter((p) => !p.featured);
+
+  return (
+    <section id="projects">
+      <p className="label">01 / Projects</p>
+      <h2>Things I've <em>built</em></h2>
+
+      {featured.map((project) => (
+        <FeaturedProject key={project.id} project={project} />
+      ))}
+
+      <div className="project-list">
+        {others.map((project, index) => (
+          <ProjectCard
+            key={project.id}
+            project={project}
+            index={index + featured.length}
+          />
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export default Projects;
