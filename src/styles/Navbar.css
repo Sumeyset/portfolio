@@ -13,6 +13,8 @@
 }
 
 .logo {
+  position: relative;
+  z-index: 2;              /* stays on top of the open phone menu */
   font-family: var(--mono);
   font-size: 0.95rem;
   font-weight: 500;
@@ -43,4 +45,123 @@
 .nav-links a small {
   color: var(--accent);
   margin-right: 0.35rem;
+}
+
+/* only on phones */
+.menu-btn {
+  display: none;
+}
+
+/* ===== Phones: links fold into a full-screen menu ===== */
+@media (max-width: 720px) {
+  /* a blur filter would trap the fixed menu inside the bar, so use solid paper */
+  .navbar {
+    background: var(--paper);
+    backdrop-filter: none;
+  }
+
+  .menu-btn {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.5rem 0.2rem 0.5rem 0.75rem;
+    border: none;
+    background: none;
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+
+  .menu-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  /* two lines that turn into an × */
+  .menu-icon {
+    position: relative;
+    width: 20px;
+    height: 10px;
+  }
+
+  .menu-icon span {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 1.5px;
+    background: currentColor;
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), top 0.35s;
+  }
+
+  .menu-icon span:first-child { top: 0; }
+  .menu-icon span:last-child { top: 100%; }
+
+  .is-open .menu-icon span:first-child { top: 50%; transform: rotate(45deg); }
+  .is-open .menu-icon span:last-child { top: 50%; transform: rotate(-45deg); }
+
+  /* the menu: a full-screen sheet of paper */
+  .nav-links {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    height: 100dvh;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0;
+    padding: 5rem var(--pad) 3rem;
+    background: var(--paper);
+    clip-path: inset(0 0 100% 0);           /* hidden: rolled up to the top */
+    visibility: hidden;
+    transition:
+      clip-path 0.6s cubic-bezier(0.7, 0, 0.2, 1),
+      visibility 0s linear 0.6s;
+  }
+
+  .is-open .nav-links {
+    clip-path: inset(0 0 0 0);
+    visibility: visible;
+    transition: clip-path 0.6s cubic-bezier(0.7, 0, 0.2, 1);
+  }
+
+  .nav-links li {
+    border-bottom: 1px solid var(--line);
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.4s, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .nav-links li:first-child {
+    border-top: 1px solid var(--line);
+  }
+
+  .is-open .nav-links li {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(0.25s + var(--i) * 0.07s);
+  }
+
+  .nav-links a {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 1.1rem 0;
+    font-family: var(--serif);
+    font-size: clamp(2.6rem, 12vw, 3.5rem);
+    line-height: 1.1;
+    color: var(--ink);
+  }
+
+  .nav-links a small {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    margin: 0;
+  }
+
+  .nav-links a:active {
+    color: var(--accent);
+  }
 }
