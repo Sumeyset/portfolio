@@ -8,7 +8,7 @@ const LINKS = [
   {
     label: "LinkedIn",
     text: "sumeyset-havalayeva",
-    href: "https://www.linkedin.com/in/sumeyset-havalayeva-108947386",
+    href: "https://www.linkedin.com/in/sumeyset-havalayeva",
   },
   { label: "GitHub", text: "Sumeyset", href: "https://github.com/Sumeyset" },
 ];
